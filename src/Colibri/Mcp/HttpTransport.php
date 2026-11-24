@@ -70,7 +70,7 @@ class HttpTransport
             }
             $responseHeaders['Access-Control-Allow-Origin'] = $origin;
             $responseHeaders['Vary'] = 'Origin';
-            $responseHeaders['Access-Control-Allow-Headers'] = 'Content-Type, MCP-Protocol-Version, MCP-Session-Id, Accept';
+            $responseHeaders['Access-Control-Allow-Headers'] = 'Content-Type, MCP-Protocol-Version, MCP-Session-Id, Accept, Authorization';
             $responseHeaders['Access-Control-Allow-Methods'] = 'POST, GET, OPTIONS';
         }
         if (strtoupper($method) === 'OPTIONS') {

@@ -68,6 +68,7 @@ class McpServerTest extends TestCase
         self::assertSame(405, $transport->Handle('DELETE', [], '')->status);
         self::assertSame(403, $transport->Handle('POST', $headers + ['Origin' => 'https://forbidden.test'], $ping)->status);
         self::assertSame(204, $transport->Handle('OPTIONS', ['Origin' => 'https://allowed.test'], '')->status);
+        self::assertStringContainsString('Authorization', $transport->Handle('OPTIONS', ['Origin' => 'https://allowed.test'], '')->headers['Access-Control-Allow-Headers']);
         self::assertSame(403, $transport->Handle('OPTIONS', ['Origin' => 'null'], '')->status);
         self::assertSame(400, $transport->Handle('POST', $headers + ['MCP-Protocol-Version' => 'invalid'], $ping)->status);
         self::assertSame(415, $transport->Handle('POST', ['Content-Type' => 'text/plain', 'Accept' => $headers['Accept']], $ping)->status);
