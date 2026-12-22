@@ -686,8 +686,13 @@ class Generator
                 } else {
                     $key = $value['title']['en'];
                 }
-                if(!$key) {
+                if($key === null || $key === '') {
                     $key = 'Value' . $index;
+                }
+                // Values such as "*" contain no characters valid in a PHP identifier.
+                $key = preg_replace('/[^A-Za-z0-9_\-]/', '', (string)$key);
+                if($key === '') {
+                    $key = 'Case' . $index;
                 }
                 if(is_numeric(substr($key, 0, 1))) {
                     $key = 'Value' . $key;
